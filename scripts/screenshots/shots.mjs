@@ -18,7 +18,7 @@ export const SHOTS = [
         page: 'account/profile-and-sign-in.mdx',
         placeholder: 'Settings > Profile showing photo, Name, Email, Sign-in method, Appearance and Delete account',
         file: 'images/settings-profile.png',
-        alt: 'Settings, Profile tab, with photo, name, email, sign-in method, appearance and Delete account',
+        alt: 'Settings, Profile tab, with name, email, sign-in method, appearance, language and the list of devices signed in to the account',
         async run(page, h) { await h.settings('profile'); return dialog(page); },
     },
     {
