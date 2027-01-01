@@ -35,8 +35,8 @@ Add a second source when you want the same rules on more files. Use a separate w
 Starts when a new file appears. Under **Where**, choose where to watch:
 
 - **The Drive AI**: files added to your workspace. Uploads, imports and synced files all count as new files.
-- **A connected account**: a Google Drive, OneDrive, SharePoint or Dropbox account connected in **Settings** > **Integrations**.
-- **Every member's Google Drive**, **OneDrive** or **Dropbox**: each member's own drive, in team workspaces. See [Every member's own drive](#every-members-own-drive).
+- **A connected account**: a Google Drive, OneDrive, SharePoint, Dropbox or Box account connected in **Settings** > **Integrations**.
+- **Every member's Google Drive**, **OneDrive**, **Dropbox** or **Box**: each member's own drive, in team workspaces. See [Every member's own drive](#every-members-own-drive).
 
 ### Narrow it to a folder
 
@@ -48,7 +48,9 @@ Under **Folder**, choose:
 | **Root only** | Only files added at the top level, nothing inside folders |
 | **Specific** | Files in the folder you pick and its subfolders |
 
-A new **File Uploaded** source on The Drive AI starts on **Root only**, and one on a connected account starts on **All folders**. **Root only** suits a filing workflow, because a file someone already put in a client folder has already been filed by a person.
+A Box account always needs a specific folder, so you only pick the folder.
+
+A new **File Uploaded** source on The Drive AI starts on **Root only**, and one on any other connected account starts on **All folders**. **Root only** suits a filing workflow, because a file someone already put in a client folder has already been filed by a person.
 
 ### Google shared drives
 
@@ -190,7 +192,7 @@ The **Request title**, **Signers** and **Completed at** values are available to 
 
 ## Every member's own drive
 
-In a team workspace, **File Uploaded** can watch each member's personal drive instead of one account. Under **Where**, choose **Every member's Google Drive**, **Every member's OneDrive** or **Every member's Dropbox**.
+In a team workspace, **File Uploaded** can watch each member's personal drive instead of one account. Under **Where**, choose **Every member's Google Drive**, **Every member's OneDrive**, **Every member's Dropbox** or **Every member's Box**.
 
 - Each member's files are organized inside their own drive. Nothing is moved out of it or copied anywhere else.
 - Nothing runs on a member's drive until that member joins. See [Workflows that ask to use your account](/workflows/approvals-and-activity#workflows-that-ask-to-use-your-account).

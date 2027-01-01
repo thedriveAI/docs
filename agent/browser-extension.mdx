@@ -1,11 +1,11 @@
 ---
 title: "Browser Extension"
-description: "Use the agent in Chrome's side panel, next to the Google Drive, OneDrive, SharePoint or Dropbox page you're on"
+description: "Use the agent in Chrome's side panel, next to the Google Drive, OneDrive, SharePoint, Dropbox or Box page you're on"
 ---
 
 ## Overview
 
-The Drive AI browser extension opens the agent in Chrome's side panel. It knows which Google Drive, OneDrive, SharePoint or Dropbox folder or file you're looking at, so you can say "this folder" or "these files" without explaining where they are.
+The Drive AI browser extension opens the agent in Chrome's side panel. It knows which Google Drive, OneDrive, SharePoint, Dropbox or Box folder or file you're looking at, so you can say "this folder" or "these files" without explaining where they are.
 
 It is the same agent as in the web app, with the same [approvals and undo](/agent/approving-and-undoing), the same task limits, and the same conversations: a conversation you start in the side panel is there in the web app too, in the same workspace.
 
@@ -36,6 +36,7 @@ Open a folder or file in one of these, then ask the agent about it:
 - OneDrive, personal or work
 - SharePoint
 - Dropbox
+- Box (app.box.com), once you [allow Box pages](#allow-box-pages)
 - The Drive AI web app
 
 The chip next to the message box shows the name of the folder or file the agent treats as "here" or "this". On pages without a single folder or file, like search results or **Recent**, it shows the drive you're in, or **Workspace** when the extension can't tell which drive. Point at the chip to see what the agent will treat as "here".
@@ -43,6 +44,10 @@ The chip next to the message box shows the name of the folder or file the agent 
 The chip follows the tab you're on. Switch tabs or open another folder, and it updates.
 
 For the agent to act on a drive, that drive must be [connected](/agent/connected-drives) to your workspace. The extension only tells the agent where you are. It doesn't give the agent access.
+
+### Allow Box pages
+
+The extension reads Box pages only after you allow it. If Box is connected to your workspace, click **⋮** at the top of the panel, click **Read Box pages**, and allow it when Chrome asks. You do this once.
 
 ### Which account a page is signed in to
 
@@ -111,7 +116,7 @@ The extension only works on the sites listed above. On those pages it reads the 
 
 <CardGroup cols={2}>
   <Card title="Connected drives" icon="cloud" href="/agent/connected-drives">
-    Connect Google Drive, OneDrive, SharePoint or Dropbox.
+    Connect Google Drive, OneDrive, SharePoint, Dropbox or Box.
   </Card>
   <Card title="The agent" icon="robot" href="/agent/overview">
     What the agent can do.

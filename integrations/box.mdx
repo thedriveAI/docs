@@ -1,0 +1,159 @@
+---
+title: "Box"
+description: "Connect Box so the agent and workflows can work in it, and import or export files"
+---
+
+## Overview
+
+Connecting Box lets The Drive AI work with your files where they already are:
+
+- **The agent** can find, read and organize files in Box. Every change is shown on a card in the chat, and you can undo it there. See [Connected drives](/agent/connected-drives#undo-on-each-drive) for what can be undone in Box.
+- **Workflows** can start when a file is added to a Box folder you choose, and can save files there. See [Use Box in a workflow](#use-box-in-a-workflow).
+- **Import and export** copy files between Box and The Drive AI when you want a copy on the other side.
+
+Connected drives and accounts come with Max, Team, Business and Enterprise. See [Plans & Pricing](/account/plans-pricing).
+
+## Who can do what
+
+| Task | Who |
+|------|-----|
+| Connect a Box account | Any member who can open **Settings**. Viewers can't. |
+| See which accounts are connected, and who connected them | Every member |
+| Browse an account, import from it or export to it | Only the person who connected it |
+| Disconnect an account | The person who connected it, or an owner or admin |
+
+Each connected Box is seen by the agent only for the person who connected it. It includes folders other people have shared with that account. There are no shared drives to add for the whole workspace: each teammate connects their own Box.
+
+## Connect Box
+
+<Steps>
+  <Step title="Open Integrations">
+    Open **Settings** and choose **Integrations**. Under **Cloud storage**, click **Box**.
+  </Step>
+  <Step title="Sign in">
+    Click **Connect Box** and sign in with your Box account in the window that opens. If nothing opens, allow pop-ups for The Drive AI and try again.
+  </Step>
+  <Step title="Let the agent catalog it">
+    When you're done, you see **Box connected** and the account appears under **Connected accounts**. While the agent builds its catalog of your Box, the account shows **Agent: cataloguing**. When it's done, it shows **Agent: ready**.
+  </Step>
+</Steps>
+
+{/* Screenshot: Settings > Integrations > Box with one connected account showing "Connected by you · Connected <date> · Agent: ready" */}
+
+To connect another Box account, click **Add account** at the bottom of the list. Each account is listed separately, with who connected it, when, and how many workflows use it. Accounts you can't act on show **View only**.
+
+If your plan doesn't include connected drives, clicking **Box** opens a message saying which plans include them, instead of the sign-in window.
+
+### What you allow
+
+The Drive AI uses the account with your own Box permissions. If you can only view a folder in Box, the agent can read the files there but can't change them. The agent only changes files when you ask, and shows each change on a card you can undo.
+
+If your company limits which apps can connect to Box, your Box admin has to approve The Drive AI first.
+
+## What's different about Box
+
+- **Search by content covers what the agent has read.** In Google Drive, OneDrive and Dropbox the agent also asks the drive's own search. In Box it searches file names, and the contents of files it has already read. It reads smaller accounts in the background after you connect. In a large account, name the folder to look in, and ask again later if a file seems to be missing.
+- **Box bookmarks are skipped.** A bookmark is a link with no file behind it, so the agent can't read, move or copy it, and it isn't imported.
+- **Deleted files go to the Box trash.** **Undo** brings files and whole folders back while they're still in the trash. How long Box keeps them depends on your Box settings.
+
+## Use Box in a workflow
+
+A workflow on Box watches one folder and its subfolders. It can't watch the whole account.
+
+1. In the workflow, add a **File Uploaded** source and choose your Box account under **Where**.
+2. Under **Folder**, choose the folder to watch.
+
+In a team workspace, you can choose **Every member's Box** instead and type a folder path such as `Clients/Inbox`. The path is required, and it's looked up in each member's own Box. See [Every member's own drive](/workflows/triggers#every-members-own-drive).
+
+To save files to Box, add a [Save a Copy](/workflows/steps#save-a-copy) step and choose your Box account.
+
+## Import files into The Drive AI
+
+Importing makes a copy in The Drive AI. You don't need to import a file for the agent to work on it: the agent can read and organize files in your Box where they are.
+
+<Steps>
+  <Step title="Open the folder">
+    In the file browser, open the folder you want the files in.
+  </Step>
+  <Step title="Start the import">
+    Click **New** and choose **Import from Cloud**. You can also right-click an empty part of the folder and choose **Import from Cloud**.
+  </Step>
+  <Step title="Pick the account">
+    Under **Connected accounts**, click your Box account. Only accounts you connected yourself are listed.
+  </Step>
+  <Step title="Choose files and folders">
+    Browse to what you want and tick it. You can select up to 100 items per import. A selected folder counts as one item and is imported with everything in it.
+  </Step>
+  <Step title="Import">
+    Leave **Skip duplicates** on, then click **Import** (the button shows how many items, for example **Import 3 items**).
+  </Step>
+</Steps>
+
+What to expect:
+
+- **Progress** shows under **Transfers** in the left sidebar while the import runs.
+- **Skip duplicates** is on by default. With it on, a file whose content is already somewhere in the workspace is skipped, and a folder with the same name already in the same place is reused.
+- **Folders** are imported up to 10 levels deep.
+- **Imported files are copies.** Your originals in Box stay where they are, and later changes on either side aren't copied across.
+
+## Export files to Box
+
+<Steps>
+  <Step title="Choose what to export">
+    Click **⋮** on a file or folder and choose **Export to Cloud**. To export several at once, select them and click **Export** in the selection bar.
+  </Step>
+  <Step title="Pick the account and folder">
+    Choose your Box account and open the destination folder.
+  </Step>
+  <Step title="Export">
+    Click **Export here**. Progress shows under **Transfers**.
+  </Step>
+</Steps>
+
+Only the person who connected an account can export to it. Viewers can't export.
+
+## Disconnect
+
+In **Settings** > **Integrations**, open **Box** and click **Disconnect** next to the account. The confirmation lists the workflows that will pause, or says **No workflows depend on this account.**
+
+When you disconnect:
+
+- Workflows that use the account are paused. If the same Box account is connected again later, workflows paused only because of the disconnect start again on their own.
+- The agent stops seeing the Box. In **Settings** > **Agent**, it shows as **Paused**.
+- Files you already imported stay in The Drive AI.
+- The Drive AI stops using the account, but the access you allowed is still recorded with Box. To remove it there too, remove The Drive AI's access in your Box account settings.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Connecting fails or nothing happens" icon="plug-circle-xmark">
+    - If you see **Popup blocked**, allow pop-ups for The Drive AI, then try again.
+    - Make sure you sign in with the right Box account.
+    - If a message about plans appears instead of the sign-in window, your plan doesn't include connected drives.
+  </Accordion>
+  <Accordion title="I can't browse or import from an account" icon="lock">
+    Only the person who connected an account can browse it. If a teammate's account shows **View only**, connect your own Box account with **Add account**.
+  </Accordion>
+  <Accordion title="The agent can't find a file" icon="magnifying-glass">
+    - Wait until the account shows **Agent: ready** in **Settings** > **Integrations**.
+    - If it shows **Agent: needs attention**, open **Settings** > **Agent** to see why, and click **Re-scan**.
+    - See [Troubleshooting](/help/troubleshooting).
+  </Accordion>
+  <Accordion title="A workflow on Box won't turn on" icon="bolt">
+    Choose a specific folder in the source's settings. With **Every member's Box**, type a folder path.
+  </Accordion>
+  <Accordion title="The browser extension doesn't recognize Box pages" icon="chrome">
+    Allow Box pages once: click **⋮** at the top of the extension's panel, then **Read Box pages**. See [Browser extension](/agent/browser-extension#allow-box-pages).
+  </Accordion>
+</AccordionGroup>
+
+## What's next?
+
+<CardGroup cols={2}>
+  <Card title="Connected drives" icon="cloud" href="/agent/connected-drives">
+    What the agent can and can't do in Box.
+  </Card>
+  <Card title="Browser extension" icon="chrome" href="/agent/browser-extension">
+    Use the agent next to Box in Chrome.
+  </Card>
+</CardGroup>
