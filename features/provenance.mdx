@@ -1,0 +1,80 @@
+---
+title: "Certify a Document"
+description: "Ask the agent to certify a document, so anyone holding the file can check who approved it and that it hasn't changed since"
+---
+
+## Overview
+
+Certifying a document makes a permanent, signed record of it. Anyone who has the file can then check, without an account, who stood behind it and whether its content is still what that person approved.
+
+The record holds:
+
+- A fingerprint (hash) of the file's exact content
+- The name and email of the person it was certified for
+- The agent that prepared it, and the names of the source files it drew on
+- When it was certified, and a note if you add one
+
+<Warning>
+  A record is permanent, and public to anyone who has the file. They can see your name and email and the names of the source files.
+</Warning>
+
+Certifying is not an e-signature, and it doesn't show that what a document says is correct. It shows where the document came from and that it hasn't changed. To have people sign something, use [E-Sign](/features/e-sign).
+
+## Before you start
+
+- You need edit access to the file.
+- The file can be up to 512 MB.
+- Folders and notes can't be certified. Export a note as a PDF first.
+
+## Certify a document
+
+<Steps>
+  <Step title="Ask the agent">
+    Name the document, and the files it was made from if you want them in the record. You can also ask from [Claude, ChatGPT or another connected tool](/integrations/mcp-server).
+
+    ```text
+    Certify the Q4 board report. It was prepared from the ledger and the payroll summary.
+    ```
+  </Step>
+  <Step title="Check and approve">
+    The agent asks for your approval before anything is recorded. For a PDF, you can tick **Print a visible mark on the last page** on the approval card in the app.
+
+    Your approval covers the file exactly as it is at that moment. If the file changes before it's certified, the agent is refused and has to ask you again.
+  </Step>
+</Steps>
+
+The file is then marked **Certified**. If someone edits it later, the mark becomes **Changed since certified**. Ask the agent to certify the new version when it's ready.
+
+### Where the record is kept
+
+| File | Where the record is |
+|------|---------------------|
+| PDF up to 50 MB, in The Drive AI, Google Drive, OneDrive, SharePoint or Dropbox | Inside the PDF and in The Drive AI's public registry. The earlier version of the file is kept. |
+| Encrypted PDFs, PDFs over 50 MB, and other file types | In the registry only. The file isn't changed. |
+| Any file in Box or a [folder on a device](/agent/local-folders-and-nas) | In the registry only. The file isn't changed. |
+
+## Check a document
+
+**In The Drive AI,** open the **⋮** menu of a certified file and choose **Verify provenance**. **Details** also shows its **Provenance**.
+
+**Anywhere else,** open [thedrive.ai/provenance](https://thedrive.ai/provenance) and choose the file. You don't need an account, and the file is checked in your browser.
+
+| Result | What it means |
+|--------|---------------|
+| Verified | The content is exactly what the person approved. The page shows who, when, and the sources named. |
+| Changed since certified | The file was certified, but its content is different now. Ask the owner for the certified copy. |
+| Withdrawn | The file was certified, and the record was later withdrawn. |
+| No record | There is no record of this exact content. That doesn't make it a forgery, only unverified. |
+
+Any change to the content counts, including opening a file and saving it again in another app. Renaming a file doesn't change its content.
+
+## What's next?
+
+<CardGroup cols={2}>
+  <Card title="E-Sign" icon="signature" href="/features/e-sign">
+    Send a PDF for signature.
+  </Card>
+  <Card title="Approving and undoing" icon="check" href="/agent/approving-and-undoing">
+    How the agent asks before it acts.
+  </Card>
+</CardGroup>

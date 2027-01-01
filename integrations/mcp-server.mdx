@@ -109,6 +109,8 @@ Changes work the same way as with [the agent](/agent/approving-and-undoing):
 - **You confirm bigger changes.** By default, a change of up to 20 operations that doesn't trash anything applies on its own. Moving files to the trash, working outside the folder in focus, or more than 20 operations needs your confirmation, and over 5,000 operations you confirm the count. Sharing also asks first. Workspace admins can change these limits. A confirmation is tied to the exact change previewed and is valid for 15 minutes.
 - **Undo.** An applied change can be undone, with the same [limits on connected drives](/agent/connected-drives#undo-on-each-drive). Deleting moves files to the trash, and editing a file keeps its earlier version.
 
+A connected tool can also [certify a document](/features/provenance), which always asks you first. Unlike other changes, the record can't be undone.
+
 ## See files and tables in the chat
 
 In Claude and ChatGPT, files can appear in the conversation itself:
@@ -137,7 +139,7 @@ For work across many files, such as adding up a year of invoices, and for export
 
 When a tool hands a job to the agent, it counts as one of your [assistant tasks](/account/usage-and-limits). Other tool calls, like reading, searching and making changes, don't count.
 
-## See and disconnect what's connected
+## See and disconnect connected tools
 
 Open **Settings** > **MCP**. **Connected agents** lists every assistant and agent signed in as you, what it may do, and when it was last used. Click **Disconnect** to stop one on its next call. Changes it already made stay.
 
