@@ -1,13 +1,13 @@
 ---
 title: "Organize Files from Claude or ChatGPT with The Drive AI"
-description: "Connect The Drive AI to Claude, ChatGPT or Cursor to move, rename and file Google Drive, OneDrive, SharePoint, Dropbox and Box files, with preview and undo"
+description: "Connect The Drive AI to Claude, ChatGPT, Gemini, Grok or Perplexity to move, rename and file Google Drive, OneDrive, SharePoint, Dropbox and Box files, with preview and undo"
 ---
 
-Connect The Drive AI to Claude, ChatGPT, Cursor or any tool that supports MCP, and the assistant you already use can find, read, move, rename and file your documents in The Drive AI in connected Google Drive, OneDrive, SharePoint, Dropbox and Box, and in folders you share from a computer, NAS or phone, iCloud Drive included. Every change is previewed first, bigger changes wait for your confirmation, and any applied change can be undone. Files in The Drive AI work on every plan. Connected drives and device folders come with Max, Team, Business and Enterprise.
+Connect The Drive AI to Claude, ChatGPT, Gemini, Grok, Perplexity or any tool that supports MCP, and the assistant you already use can find, read, move, rename and file your documents in The Drive AI, in connected Google Drive, OneDrive, SharePoint, Dropbox and Box, and in folders you share from a computer, NAS or phone, iCloud Drive included. Every change is previewed first, bigger changes wait for your confirmation, and any applied change can be undone. Files in The Drive AI work on every plan. Connected drives and device folders come with Max, Team, Business and Enterprise.
 
 ## What you need
 
-- **An AI tool that supports MCP**, such as Claude (desktop, web or Claude Code), ChatGPT, Cursor, Codex or Gemini CLI.
+- **An AI tool that supports MCP**, such as Claude (desktop, web or Claude Code), ChatGPT, Gemini, Grok, Perplexity, Cursor or Codex.
 - **A The Drive AI account.** You sign in with whatever method your account uses.
 - **For Google Drive, OneDrive, SharePoint, Dropbox or Box:** Max, Team, Business or Enterprise, with the drive connected in The Drive AI. See [Plans & Pricing](/account/plans-pricing).
 - **For iCloud Drive or other folders on a device:** the same plans, with the folder shared from the desktop app, the mobile app or the NAS helper. See [Use iCloud Drive from ChatGPT or Claude](/guides/use-icloud-drive-from-chatgpt-or-claude) and [Local folders and NAS](/agent/local-folders-and-nas).
@@ -16,7 +16,7 @@ Connect The Drive AI to Claude, ChatGPT, Cursor or any tool that supports MCP, a
 
 <Steps>
   <Step title="Add the connector">
-    In ChatGPT, install the plugin from the [plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ad13bb711b88191ada79df29077c886). In Claude, connect it from the [connector directory](https://claude.ai/directory/the-drive-ai). For Claude Desktop and Cursor, open **Settings** > **MCP** in The Drive AI for one-click installs. See [MCP Server](/integrations/mcp-server#connect-an-ai-tool).
+    In ChatGPT, install the plugin from the [plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ad13bb711b88191ada79df29077c886). In Claude, connect it from the [connector directory](https://claude.ai/directory/the-drive-ai), which covers Claude Desktop too. For Gemini, Grok, Perplexity, Cursor and others, see [Connect an AI tool](/integrations/mcp-server#connect-an-ai-tool).
   </Step>
   <Step title="Sign in">
     Sign in to The Drive AI when the tool asks. It then acts as you, with your permissions.
@@ -29,18 +29,21 @@ Connect The Drive AI to Claude, ChatGPT, Cursor or any tool that supports MCP, a
   </Step>
 </Steps>
 
-For bigger jobs, such as reading a hundred contracts into a table, the tool can hand the work to [the agent](/agent/overview) inside The Drive AI.
+For bigger jobs, such as reading a hundred contracts into a table, Claude and most other tools can hand the work to [the agent](/agent/overview) inside The Drive AI. ChatGPT can't, so ask the agent in The Drive AI yourself.
 
 ## What the tool can do through The Drive AI
 
 - Browse, search and read files by name, type, date or what's inside them.
 - Move, rename, copy, create folders, move to the trash, and create or edit documents, as changes it previews first.
 - Move or copy between drives, for example from Dropbox into Google Drive, as one change.
+- Show files as preview cards, or as a table with one row per file and money columns totaled, in Claude and ChatGPT. See [files and tables in the chat](/integrations/mcp-server#see-files-and-tables-in-the-chat).
 - Share files in The Drive AI, after asking you.
-- Hand a job to the agent, which counts as one of your [assistant tasks](/account/usage-and-limits). Reading, searching and making changes don't count.
+- Email people a [file request](/integrations/mcp-server#ask-people-for-files), tell you who still owes files and remind them, asking you before each email. Comes with Max, Team, Business and Enterprise.
+- Hand a job to the agent (not from ChatGPT), which counts as one of your [assistant tasks](/account/usage-and-limits). Reading, searching and making changes don't count.
 
 ## What it can't do
 
+- **ChatGPT can't hand a job to the agent.** Use The Drive AI for work across many files, exports, workflows and e-signature requests.
 - **It doesn't change Google, Microsoft or Dropbox sharing.** Sharing tools cover files in The Drive AI only.
 - **A confirmation lasts 15 minutes** and covers only the exact change it previewed. A different or later change asks again.
 - **Undo on connected drives has the drive's own limits**, for example a Dropbox folder restored from the trash comes back file by file. See [Undo on each drive](/agent/connected-drives#undo-on-each-drive).
