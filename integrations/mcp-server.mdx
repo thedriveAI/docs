@@ -1,11 +1,11 @@
 ---
 title: "MCP Server"
-description: "Use your The Drive AI files from Claude, ChatGPT, Cursor and other MCP-compatible AI tools"
+description: "Use your The Drive AI files from Claude, ChatGPT, Gemini, Grok, Perplexity, Cursor and your own agents"
 ---
 
 ## Overview
 
-The Drive AI has an MCP (Model Context Protocol) server. With it, AI assistants such as Claude, ChatGPT and Cursor can work with the files in your workspace. They can browse, search and read your files, including connected Google Drive, OneDrive, SharePoint, Dropbox and Box folders and [folders shared from a computer, NAS or phone](/agent/local-folders-and-nas), make changes you can preview and undo, manage sharing, and hand bigger jobs to [the agent](/agent/overview).
+The Drive AI has an MCP (Model Context Protocol) server. With it, AI assistants such as Claude, ChatGPT and Cursor can work with the files in your workspace. They can browse, search and read your files, including connected Google Drive, OneDrive, SharePoint, Dropbox and Box folders and [folders shared from a computer, NAS or phone](/agent/local-folders-and-nas), make changes you can preview and undo, manage sharing, and ask people for files. Most tools can also hand bigger jobs to [the agent](/agent/overview).
 
 <Frame>
   <img src="/images/mcp.jpg" alt="Claude using The Drive AI through MCP" />
@@ -22,18 +22,44 @@ You can also find it in the app: open **Settings** and choose **MCP**.
 ## Connect an AI tool
 
 <Tabs>
-  <Tab title="Claude Desktop">
-    1. Open **Settings** > **MCP** in The Drive AI, or go to [thedrive.ai/mcp](https://thedrive.ai/mcp).
-    2. Click **Claude Desktop** to download the manifest.
-    3. Open the downloaded file with Claude Desktop, then sign in to The Drive AI when prompted.
+  <Tab title="Claude">
+    1. Open [The Drive AI in Claude's connector directory](https://claude.ai/directory/the-drive-ai).
+    2. Choose **Connect** and sign in to The Drive AI.
+
+    Connectors are on your Claude account, so this covers both claude.ai and Claude Desktop.
   </Tab>
-  <Tab title="Claude.ai and ChatGPT">
-    - **ChatGPT:** open [The Drive AI in the plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ad13bb711b88191ada79df29077c886), choose **Install plugin**, and sign in to The Drive AI. It works on any ChatGPT plan, Free included. In a Business or Enterprise workspace, an admin may need to allow it first.
-    - **Claude.ai:** open [The Drive AI in the connector directory](https://claude.ai/directory/the-drive-ai), choose **Connect**, and sign in to The Drive AI.
+  <Tab title="ChatGPT">
+    1. Open [The Drive AI in the plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ad13bb711b88191ada79df29077c886).
+    2. Choose **Install plugin** and sign in to The Drive AI.
+
+    It works on any ChatGPT plan, Free included. In a Business or Enterprise workspace, an admin may need to allow it first.
+  </Tab>
+  <Tab title="Gemini">
+    1. On [gemini.google.com](https://gemini.google.com), open **Settings** and turn on **Developer mode**.
+    2. Add `https://mcp.thedrive.ai/mcp` as an MCP server. You can also go to **Connected Apps** and choose **Add a custom app**.
+    3. Sign in to The Drive AI.
+
+    You add it on the web, and it then works in the Gemini mobile app too. Google [lists custom apps](https://support.google.com/gemini/answer/17209137) for personal Google Accounts in the US, for people 18 and over.
+  </Tab>
+  <Tab title="Grok">
+    **Grok chat**
+
+    1. Go to [grok.com/connectors](https://grok.com/connectors) and click **New Connector**.
+    2. Choose **Custom** and enter `https://mcp.thedrive.ai/mcp`.
+    3. Sign in to The Drive AI.
+
+    On Grok Business and Enterprise, a team admin adds the connector first.
+
+    **Grok Bot** is a separate app from xAI. Open [The Drive AI in Grok's marketplace](https://grok.com/marketplace/plugins/cursor/the-drive-ai), choose **Add to Grok Bot** and sign in.
+  </Tab>
+  <Tab title="Perplexity">
+    1. In Perplexity, open **Settings**, then **Connectors**.
+    2. Add a custom connector with `https://mcp.thedrive.ai/mcp`.
+    3. Sign in to The Drive AI.
   </Tab>
   <Tab title="Cursor">
-    1. Open **Settings** > **MCP** in The Drive AI, or go to [thedrive.ai/mcp](https://thedrive.ai/mcp).
-    2. Click **Cursor** to install it in one click.
+    1. Open [The Drive AI in Cursor's marketplace](https://cursor.com/marketplace/cursor/the-drive-ai) and install it, or open **Settings** > **MCP** in The Drive AI and click **Install** next to Cursor.
+    2. Sign in when Cursor asks.
   </Tab>
   <Tab title="Command line">
     Run the command for your tool:
@@ -83,7 +109,69 @@ Changes work the same way as with [the agent](/agent/approving-and-undoing):
 - **You confirm bigger changes.** By default, a change of up to 20 operations that doesn't trash anything applies on its own. Moving files to the trash, working outside the folder in focus, or more than 20 operations needs your confirmation, and over 5,000 operations you confirm the count. Sharing also asks first. Workspace admins can change these limits. A confirmation is tied to the exact change previewed and is valid for 15 minutes.
 - **Undo.** An applied change can be undone, with the same [limits on connected drives](/agent/connected-drives#undo-on-each-drive). Deleting moves files to the trash, and editing a file keeps its earlier version.
 
+## See files and tables in the chat
+
+In Claude and ChatGPT, files can appear in the conversation itself:
+
+- **Files as cards.** Ask "show me my last three Acme invoices" to get previews instead of a list of names. Click a file to open it in The Drive AI. One card holds up to 60 files.
+- **Files as a table.** Ask "my Acme invoices with dates and amounts" to get one row per file, with the values the assistant read. The Drive AI adds up the money columns, a separate total for each currency. One table holds up to 100 files and 8 columns.
+
+Cards and tables only show files you can already open, and they don't change anything. A tool that can't draw them gives you the same information as text.
+
+## Ask people for files
+
+You can send and follow up on [file requests](/features/file-requests) from a connected tool. For example: "Ask dana@example.com for a signed W-9 by Friday", or "Who still owes me files?"
+
+The tool can:
+
+- Create a request, with an optional checklist, due date and reminders
+- Tell you who has sent what
+- Add people, send reminders and close a request
+- Read a file that's waiting for your decision, then accept it or ask for it again
+
+Creating a request, adding people, reminding, deciding on a file and closing a request each ask you first. Upload links go to each recipient by email, never to the AI tool. Creating file requests comes with Max, Team, Business and Enterprise.
+
+## Hand a job to the agent
+
+For work across many files, such as adding up a year of invoices, and for exports, workflows and e-signature requests, a connected tool can hand the job to [the agent](/agent/overview). **ChatGPT can't do this.** Ask the agent in The Drive AI instead.
+
 When a tool hands a job to the agent, it counts as one of your [assistant tasks](/account/usage-and-limits). Other tool calls, like reading, searching and making changes, don't count.
+
+## See and disconnect what's connected
+
+Open **Settings** > **MCP**. **Connected agents** lists every assistant and agent signed in as you, what it may do, and when it was last used. Click **Disconnect** to stop one on its next call. Changes it already made stay.
+
+Turn on **Ask me here first** to approve that tool's changes in The Drive AI instead of in the tool. Changes that need your yes then wait under **Waiting for you**, where you click **Approve** or **Deny**.
+
+## Connect your own agents and scripts
+
+A coding agent or script can sign in as you from a terminal, without a chat app. You need Node.js 20 or later.
+
+<Steps>
+  <Step title="Start the sign-in">
+    Run this, with a name you'll recognize later:
+
+    ```bash
+    npx @thedriveai/cli login --agent "Invoice script"
+    ```
+
+    It prints a link and an eight-letter code, then waits for you.
+  </Step>
+  <Step title="Approve it">
+    Open the link (or go to [thedrive.ai/oauth/mcp/device](https://thedrive.ai/oauth/mcp/device) and enter the code), check what the agent may do, and connect it. The code works for 10 minutes.
+  </Step>
+  <Step title="Use it">
+    ```bash
+    npx @thedriveai/cli ls /
+    ```
+
+    Run `npx @thedriveai/cli --help` for every command.
+  </Step>
+</Steps>
+
+Changes that need your confirmation wait in **Settings** > **MCP** under **Waiting for you**, and you get a notification. You have a day to decide.
+
+To build your own client, or let an agent create an account and hand it to you, see [the briefing for agents](https://thedrive.ai/agents.md).
 
 ## Requirements and limits
 
