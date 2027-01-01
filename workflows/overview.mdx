@@ -106,6 +106,21 @@ Ask [the agent](/agent/overview) in any conversation, for example "Whenever a fi
   Start with a narrow source, like one folder or one sender, and widen it once you've watched a few runs in **Activity**.
 </Tip>
 
+## Try it before you turn it on
+
+**Try it** in the editor's toolbar shows what a workflow would do with real files, without changing anything. Nothing is saved, moved, renamed or sent. You don't have to save first: it works on unsaved changes too.
+
+Click **Try it**. The **Agent** tab runs the test and reports back, file by file: which path the file took, which folder it would go to and what it would be called. Correct anything that looks wrong, then try again.
+
+- **What it tries:** the newest files in the folder the workflow watches, or attachments from the last 30 days for an **Email Attachment** source. It tries 5 files unless you ask for more, up to 10. For example, tell the agent "try it on 10 files".
+- **Files you've already filed:** if the destination folders hold documents someone filed by hand, it may test a few of those too, and check whether the workflow would put them in the same place.
+- **Changes to a saved workflow:** it runs the same files through the saved version and your edited version, and tells you which results change.
+- **Approvals:** nobody is asked. The test carries on as if the file had been approved.
+
+Each try counts as one [assistant task](/account/usage-and-limits#assistant-tasks), not as workflow files. Only owners and admins see **Try it** in the toolbar.
+
+Some workflows can't be tried yet: ones that watch every member's own drive, and ones whose folder doesn't exist or hasn't been chosen.
+
 ## Turn a workflow on or off
 
 In the editor's toolbar, use the switch next to **Validate**. It shows **Active** or **Paused**, and the change takes effect straight away without saving. A paused workflow ignores new files.
@@ -116,10 +131,10 @@ If you save changes made by the agent that removed sources or steps from an acti
 
 ## Run now
 
-A scheduled workflow can be tried without waiting for its next run. Save it, then click **Run now** in the editor's toolbar.
+To run a scheduled workflow for real without waiting for its next run, use **Run now**. To test it without changing anything, use [**Try it**](#try-it-before-you-turn-it-on). Save it, then click **Run now** in the editor's toolbar.
 
 - It runs for real, on up to 5 files from the scheduled folder, newest first.
-- It works even while the workflow is **Paused**, so you can try one before turning it on.
+- It works even while the workflow is **Paused**, so you can check a few real results before turning it on.
 - It doesn't change when the next scheduled run happens.
 - The **Activity** tab opens so you can watch what happens.
 
@@ -133,6 +148,7 @@ A workflow with an **Email Attachment** source acts on mail that arrives after i
 - Which mail it reads is decided by the source's own **Sender contains** and **Subject contains** settings. To run over different mail, change the source first.
 - Mail the workflow already handled is skipped, not filed twice.
 - It runs for real: files are saved, moved and renamed as the steps say, and approvals are asked as configured. The **Activity** tab shows each run as it lands, with the replay's progress above the list.
+- **Try it on 3 first** in the same window is also a real run, on 3 attachments. To test without changing anything, use [**Try it**](#try-it-before-you-turn-it-on) in the toolbar.
 - The mailbox's owner can run it, and so can an admin.
 
 You can also ask the assistant: "run this workflow on the last 90 days of mail from that sender, three at a time". It shows the same choices on a card before anything runs.
