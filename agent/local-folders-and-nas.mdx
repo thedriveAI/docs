@@ -45,6 +45,16 @@ iCloud Drive can't be connected as a cloud account, so share it from a device th
   <img src="/images/desktop-share-icloud-folder.png" alt="The folder chooser on a Mac with iCloud Drive selected in the sidebar, its folders listed, and the Share button at the bottom right" />
 </Frame>
 
+### Share a network drive
+
+With version 1.4.1 or later of the desktop app, you can share a whole drive or network share: a mapped drive such as `Z:` or a `\\server\share` path on a PC, or a mounted network volume on a Mac. Choose it in the same folder chooser.
+
+- **The computer has to be on, with the share connected.** Otherwise the folder shows **Paused**.
+- **Changes made from other computers take longer to appear.** The app rescans a network share every 5 to 30 minutes.
+- **Deletions go to the share's own recycle bin.** If it doesn't have one, the agent moves files instead of deleting them.
+
+If the files are on a NAS that's always on, [run the helper on the NAS](#share-folders-from-a-nas) instead, so it doesn't depend on your computer.
+
 ### Ask about a folder from Finder
 
 On a Mac, right-click a folder in Finder and choose **Quick Actions** > **Ask The Drive AI about this folder**. The app opens the agent on that folder and shares it for the conversation. To keep the agent on it after you quit the app, share it from **Settings** > **Agent** instead.
@@ -128,7 +138,7 @@ The same things it does in a connected drive: find files by name or content, rea
 A few things are particular to a device:
 
 - **Bytes stay on the device.** The agent streams a file from the device only when it reads it or copies it elsewhere.
-- **Deletions go to the device's own trash**: the Trash on a Mac, the Recycle Bin on a PC, the share's recycle bin on a NAS, and on a phone a **Deleted by The Drive AI** folder inside the shared folder. A folder with no trash the helper can use says **no trash: the agent moves instead of deleting**.
+- **Deletions go to the device's own trash**: the Trash on a Mac, the Recycle Bin on a PC, the share's recycle bin on a NAS or network drive, and on a phone a **Deleted by The Drive AI** folder inside the shared folder. A folder with no trash the helper can use says **no trash: the agent moves instead of deleting**.
 - **Moves and renames keep the file's identity**, so the agent's notes and datasets about a file follow it.
 - **Photos** are catalogued with when and where they were taken, read on the device without sending the photo anywhere.
 
@@ -157,7 +167,7 @@ A laptop closes, a NAS reboots. The device shows **Offline · last seen 2 hours 
     The folder isn't available on the device right now: a disk unplugged, a network drive asleep, a share not mounted when the container started. It resumes on its own when the folder is back. If it's gone for good, remove it under **Settings** > **Devices**.
   </Accordion>
   <Accordion title="The agent can't find a file I just added" icon="magnifying-glass">
-    Changes reach the agent within a minute while the device is online. A very large folder is catalogued in the background first; the folder's line says **Cataloguing · 12,000 items so far** until it's done.
+    Changes reach the agent within a minute while the device is online, except on a [network drive](#share-a-network-drive) shared from a computer, which is rescanned every 5 to 30 minutes. A very large folder is catalogued in the background first; the folder's line says **Cataloguing · 12,000 items so far** until it's done.
   </Accordion>
   <Accordion title="A teammate doesn't see my NAS" icon="users">
     A folder is shared with everyone only when an admin paired the device, or when an admin switched it to **Everyone here** under **Settings** > **Devices**.
