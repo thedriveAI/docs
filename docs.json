@@ -94,6 +94,7 @@
               "integrations/google-drive",
               "integrations/onedrive",
               "integrations/dropbox",
+              "integrations/box",
               "integrations/email-integration",
               "integrations/slack",
               "integrations/microsoft-teams",

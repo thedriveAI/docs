@@ -1,11 +1,11 @@
 ---
 title: "Connected Drives"
-description: "How the agent works in Google Drive, OneDrive, SharePoint and Dropbox, and what it can't do there"
+description: "How the agent works in Google Drive, OneDrive, SharePoint, Dropbox and Box, and what it can't do there"
 ---
 
 ## Overview
 
-The agent can work directly in your Google Drive, OneDrive, SharePoint and Dropbox. It can find and read files, and move, rename, edit or organize them where they are. Nothing is copied into The Drive AI to make this work.
+The agent can work directly in your Google Drive, OneDrive, SharePoint, Dropbox and Box. It can find and read files, and move, rename, edit or organize them where they are. Nothing is copied into The Drive AI to make this work.
 
 <Note>
 Folders on a Mac, a PC or a NAS can be shared with the agent too, without uploading them. See [Local folders and NAS](/agent/local-folders-and-nas).
@@ -19,7 +19,7 @@ Any member of a workspace on one of those plans can connect their own account. V
 
 <Steps>
   <Step title="Open Integrations">
-    Open **Settings** and choose **Integrations**. Under **Cloud storage**, click **Google Drive**, **OneDrive**, **SharePoint** or **Dropbox**.
+    Open **Settings** and choose **Integrations**. Under **Cloud storage**, click **Google Drive**, **OneDrive**, **SharePoint**, **Dropbox** or **Box**.
   </Step>
   <Step title="Sign in">
     Click **Connect Google Drive** (or the button for your drive) and sign in to your account in the window that opens. Allow pop-ups if your browser blocks it.
@@ -29,7 +29,7 @@ Any member of a workspace on one of those plans can connect their own account. V
   </Step>
 </Steps>
 
-To connect another account on the same service, open it again and click **Add account**. For the details of each service, see [Google Drive](/integrations/google-drive), [OneDrive and SharePoint](/integrations/onedrive) and [Dropbox](/integrations/dropbox).
+To connect another account on the same service, open it again and click **Add account**. For the details of each service, see [Google Drive](/integrations/google-drive), [OneDrive and SharePoint](/integrations/onedrive), [Dropbox](/integrations/dropbox) and [Box](/integrations/box).
 
 <Note>
   Work and school Microsoft accounts need your Microsoft 365 administrator to approve The Drive AI first. If you see **Administrator approval is required**, ask your administrator to approve access in Microsoft Entra, then click **Check approval & finish connecting**.
@@ -37,7 +37,7 @@ To connect another account on the same service, open it again and click **Add ac
 
 ## Personal drives and shared drives
 
-**Your own drive appears automatically.** When you connect Google Drive (My Drive), OneDrive or Dropbox, the agent catalogs your drive. Only you can see it through the agent.
+**Your own drive appears automatically.** When you connect Google Drive (My Drive), OneDrive, Dropbox or Box, the agent catalogs your drive. Only you can see it through the agent.
 
 **Shared drives are added by an admin.** A workspace owner or admin chooses which Google Shared Drives and SharePoint document libraries the agent catalogs:
 
@@ -58,7 +58,7 @@ There's nothing else to do: once both are true, the drive appears for them the n
 
 If someone can't see a shared drive a teammate can, they should connect the Google or Microsoft account that's a member of it, or ask the drive's owner in Google Drive or SharePoint for access.
 
-The drives the agent can see are listed in the left sidebar under **Connected**, grouped by service, with SharePoint libraries under their site. Your own drive is called **My Drive**, **My files** or **My Dropbox**. Click one to browse it.
+The drives the agent can see are listed in the left sidebar under **Connected**, grouped by service, with SharePoint libraries under their site. Your own drive is called **My Drive**, **My files**, **My Dropbox** or **My Box**. Click one to browse it.
 
 ## Check what the agent can see
 
@@ -101,7 +101,7 @@ Changes you make in the drive itself reach the agent within about a minute.
 
 ## What the agent can do in a connected drive
 
-- **Find files** by name, and by content using the drive's own search.
+- **Find files** by name, and by content using the drive's own search. In Box, content search covers the files the agent has already read.
 - **Read** text files, PDFs, Word, Excel and PowerPoint files, and Google Docs, Sheets and Slides.
 - **Read audio and video recordings**, on plans that include every file type. A recording is transcribed the first time you ask about it, which can take a minute or more, and the transcript is then searchable.
 - **Organize**: move, rename, copy, create folders and move files to the drive's trash.
@@ -137,6 +137,7 @@ When the agent moves a file to a drive's trash, whether **Undo** can bring it ba
 |-------|--------------------------|
 | **Google Drive** | Yes |
 | **Dropbox** | Yes. A folder comes back file by file. |
+| **Box** | Yes, while it's still in the Box trash |
 | **OneDrive (personal)** | Yes |
 | **OneDrive (work or school) and SharePoint** | Yes, once your Microsoft account, or your Microsoft 365 admin, allows SharePoint access. Otherwise restore it from the recycle bin on the web, and the card tells you so. |
 
@@ -162,7 +163,7 @@ In **Settings** > **Integrations**, open the drive and click **Disconnect** next
     Connect the Google or Microsoft account that's a member of that drive. The line under the drive in **Settings** > **Agent** tells you what's missing.
   </Accordion>
   <Accordion title="The agent can read files but can't change them" icon="lock">
-    Your account can only view that drive or folder. Ask its owner in Google Drive, OneDrive, SharePoint or Dropbox for edit access.
+    Your account can only view that drive or folder. Ask its owner in Google Drive, OneDrive, SharePoint, Dropbox or Box for edit access.
   </Accordion>
 </AccordionGroup>
 
