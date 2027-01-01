@@ -13,6 +13,8 @@ Three ways to share a folder:
 - **On a NAS or a server**, with a small helper that runs in Docker. You pair it once with a code from **Settings** > **Devices**.
 - **On an iPhone or Android phone**, from the mobile app (version 1.5 or later). See [Share folders on your phone](/getting-started/mobile-app#share-folders-on-your-phone).
 
+Folders you share can also be used from ChatGPT, Claude and other AI tools connected through the [MCP server](/integrations/mcp-server).
+
 Sharing folders on a device comes with the same plans as connected drives: Max, Team, Business and Enterprise. See [Plans and pricing](/account/plans-pricing).
 
 ## Share a folder from your Mac or PC
@@ -21,15 +23,27 @@ Sharing folders on a device comes with the same plans as connected drives: Max, 
   <Step title="Install the desktop app">
     Version 1.2 or later. See [Desktop app](/getting-started/desktop-app).
   </Step>
-  <Step title="Choose a folder">
-    Open the app's **Settings** > **Agent** and click **Share a folder…**. Pick the folder. Under **Workspace to share into**, choose the workspace; a computer shares into one workspace.
+  <Step title="Choose the workspace and what the agent may read">
+    Open the app's **Settings** > **Agent**. The first time, choose the **Workspace** to share into; a computer shares into one workspace. Under **For the next folder**, choose **Read documents** or **Names and dates only**. You can change this later for any folder under **Settings** > **Devices** in the web app.
   </Step>
-  <Step title="Choose what the agent may read">
-    Under **What the agent may read**, choose **Read documents** or **Names and dates only**. You can change this later for any folder under **Settings** > **Devices** in the web app.
+  <Step title="Share the folder">
+    Click **Share a folder…**, pick the folder, and click **Share**.
+
+    <Frame>
+      <img src="/images/desktop-settings-agent.png" alt="The Agent page of the desktop app settings, with a shared Downloads folder, the For the next folder menu set to Read documents, and the Share a folder button" />
+    </Frame>
   </Step>
 </Steps>
 
 The folder appears under **Settings** > **Devices** in the web app within a minute, first as **Cataloguing…**, then with its item count once the catalogue is complete. A large folder takes a few minutes.
+
+### Share iCloud Drive
+
+iCloud Drive can't be connected as a cloud account, so share it from a device that syncs it. On a Mac, choose **iCloud Drive** in the sidebar of the folder chooser. On a PC, set up iCloud for Windows first. On an iPhone, pick it in the [mobile app](/getting-started/mobile-app#share-folders-on-your-phone). To use it from ChatGPT or Claude, see [Use iCloud Drive from ChatGPT or Claude](/guides/use-icloud-drive-from-chatgpt-or-claude).
+
+<Frame>
+  <img src="/images/desktop-share-icloud-folder.png" alt="The folder chooser on a Mac with iCloud Drive selected in the sidebar, its folders listed, and the Share button at the bottom right" />
+</Frame>
 
 ### Ask about a folder from Finder
 
@@ -102,6 +116,10 @@ Each folder has one of two settings, chosen when you share it and changeable und
 | **Names and dates only** | No document is ever read into the index. The agent organises by file name, date and photo details, and reads a file only when you ask it to in a conversation. |
 
 **Names and dates only** suits a folder you'd rather keep on the device: client records, personal archives, a NAS full of scans.
+
+### Files kept only in the cloud
+
+On a Mac or PC, iCloud Drive and other sync apps can keep a file in the cloud and leave only its name on the computer. The agent lists these files but doesn't read them into its index or check them for duplicates, because opening one downloads it. It downloads and reads one when you ask about that file. To have a whole iCloud Drive folder read on a Mac, right-click it in Finder and choose **Keep Downloaded**.
 
 ## What the agent can do in a shared folder
 

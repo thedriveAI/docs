@@ -1,6 +1,6 @@
 ---
 title: "Desktop App"
-description: "Use The Drive AI on your Mac: browse every workspace even offline, keep a folder uploaded with folder sync, and see sync status right in Finder"
+description: "Use The Drive AI on your Mac or PC: browse every workspace even offline, work with the agent, share files, and keep a folder uploaded with folder sync"
 ---
 
 ## Overview
@@ -9,10 +9,12 @@ The Drive AI desktop app works with the same account and workspaces as the web a
 
 - Browse, search, open and organize the files in all your workspaces, even without a connection
 - Keep files available offline, and open them in the apps you already use
+- Ask [the agent](#ask-the-agent) about your files, including folders on this computer
+- [Share files and folders](#share-files-and-folders) with other people
 - Keep a folder on your Mac uploaded to a workspace with [folder sync](#folder-sync)
 - Send files to The Drive AI from Finder, and see in Finder which files are synced
 
-The agent, sharing, workflows and workspace settings are on the web. See [What's on the web only](#whats-on-the-web-only).
+Workflows, connecting drives and workspace settings are on the web. See [What's on the web only](#whats-on-the-web-only).
 
 ## Install and sign in
 
@@ -25,14 +27,17 @@ The agent, sharing, workflows and workspace settings are on the web. See [What's
   </Card>
 </CardGroup>
 
-On a Mac, open the downloaded file and drag **The Drive AI Desktop** into **Applications**. Then open it and sign in with **Continue with Google** or with your email and password.
+On a Mac, open the downloaded file and drag **The Drive AI Desktop** into **Applications**. Then open it.
+
+Click **Sign in**, or **Create an account** if you're new. Your browser opens thedrive.ai, where you sign in with Google, Microsoft, Apple or your email, the same as on the web. The app then signs in on its own. If you closed the browser page, click **Open the browser again**.
 
 The app updates itself. When an update is ready, it tells you, and you can **Restart** to finish updating then or later.
 
 ## Find your way around
 
 - **Your files** fill the main window. The status bar at the bottom shows how many items are in the folder, how many are selected, and how many are available offline.
-- **The sidebar** has your workspace at the top. If you belong to more than one, click its name to switch. Below it are **All files**, **Search**, **Recent** and **Trash**, and at the bottom **Feedback**, **Settings** and your account.
+- **The sidebar** has your workspace at the top. If you belong to more than one, click its name to switch. Below it are **All files**, **Search**, **Recent** and **Trash**, then **On this Mac** with the folders you share with the agent. Click your name at the bottom for **Settings…**, your plan, **Send feedback…** and **Sign out**.
+- **The agent** opens in a panel on the right. Click **Agent** in the toolbar, or press **⌘J**.
 - **The menu bar icon** stays when you close the window, so sync keeps running. Click it to see whether sync is up to date, open the app or your synced folder, pause syncing, or quit.
 
 <Frame>
@@ -58,6 +63,11 @@ Right-click a file or folder for its menu:
 | Item | What it does |
 |------|--------------|
 | **Open** | Opens it. |
+| **Quick Look** | Previews a file without opening it. Mac only. |
+| **Share…** | Gives people access. See [Share files and folders](#share-files-and-folders). |
+| **Copy link** | Copies a link that opens only for people with access. |
+| **Request signature…** | For a PDF. Opens the web app, where you prepare the [signature request](/features/e-sign). |
+| **Request files…** | For a folder. Opens the web app, where you create a [file request](/features/file-requests) for that folder. |
 | **Make available offline** | Keeps a copy on your Mac. For a folder, every file inside. |
 | **Show in Finder** | Shows a file's offline copy in Finder. |
 | **Save a copy…** | Saves the file anywhere on your Mac. |
@@ -74,10 +84,24 @@ After you move or delete something, the confirmation has an **Undo** button for 
 | Shortcut | Action |
 |----------|--------|
 | **⌘F** or **⌘P** | Search |
+| **⌘J** | Open or close the agent |
+| **⌘,** | Settings |
 | **⌘↓** | Open |
 | **F2** | Rename |
 | **⌘⌫** | Delete |
 | Arrow keys | Move between files |
+
+## Ask the agent
+
+Click **Agent** in the toolbar, or press **⌘J** (**Ctrl+J** on Windows). It's the same [agent](/agent/overview) as on the web, with the same approvals, undo and limits. The top of the panel shows where it's working: the workspace folder you have open, or a [folder on this computer](#let-the-agent-work-in-a-folder).
+
+Ask it to find, rename, move or summarize files. It shows its changes on cards, as it does on the web. See [Approving and undoing](/agent/approving-and-undoing).
+
+## Share files and folders
+
+Right-click a file or folder and choose **Share…**. Enter an email address, choose **Can view**, **Can edit** or **Full access**, and click **Share**. The same dialog lists who already has access, where you can change their level or remove them. **Copy link** copies a link that opens only for people with access.
+
+To publish a public link, use the web app. See [File sharing](/features/file-sharing).
 
 ## Upload files
 
@@ -113,7 +137,7 @@ Folder sync keeps a folder on your Mac uploaded to a workspace. Put a file in th
 
 <Steps>
   <Step title="Open sync settings">
-    Click **Settings** in the sidebar, then **Sync**. Once sync is set up, clicking the sync status in the status bar brings you back here.
+    Click your name at the bottom of the sidebar, choose **Settings…**, then **Sync**. Once sync is set up, clicking the sync status in the status bar brings you back here.
   </Step>
   <Step title="Choose the workspace">
     Under **Workspace to sync into**, pick where the files should go.
@@ -162,12 +186,14 @@ The synced folder also wears The Drive AI's icon in Finder.
 
 ## Settings
 
-Click **Settings** in the sidebar.
+Click your name at the bottom of the sidebar and choose **Settings…**, or press **⌘,**.
 
 - **General:** **Appearance** (System, Light or Dark), **Open at login**, **Notify when uploads finish**, the **"Add to The Drive AI" in Finder** quick action, and **Sync badges in Finder**.
 - **Sync:** [folder sync](#folder-sync).
+- **Agent:** the [folders on this computer](#let-the-agent-work-in-a-folder) the agent can work in.
 - **Storage:** how much space [offline copies](#work-offline) use, and **Clear**.
-- **Account:** who is signed in, and **Manage on the web** for your profile, members and billing.
+- **Account:** who is signed in, **Sign out**, and **Manage on the web** for your profile, members and workspace settings.
+- **Plan and usage:** the workspace's plan, and how many agent tasks and workflow files and how much storage it has used. Changing the plan opens the web app.
 - **About:** the version, updates and help.
 
 ### Turn on sync badges in Finder
@@ -187,18 +213,18 @@ macOS asks you to allow Finder extensions. The app turns sync badges on when it'
 
 Folder sync uploads a folder to your workspace. Sharing a folder with the agent does the opposite: the files stay on this computer, and the agent gets a catalogue of them, so it can find, organise and file them from a conversation or a workflow without an upload.
 
-In **Settings** > **Agent**, click **Share a folder…**, pick the folder, and choose whether the agent may **Read documents** or see **Names and dates only**. Or right-click a folder in Finder and choose **Quick Actions** > **Ask The Drive AI about this folder** to open the agent on it straight away. See [Local folders and NAS](/agent/local-folders-and-nas) for who sees a shared folder, what the agent can do in it, and what happens when the computer is off.
+In **Settings** > **Agent**, choose under **For the next folder** whether the agent may **Read documents** or see **Names and dates only**, then click **Share a folder…** and pick the folder. Or right-click a folder in Finder and choose **Quick Actions** > **Ask The Drive AI about this folder** to open the agent on it straight away. The folder can be in iCloud Drive: see [Share iCloud Drive](/agent/local-folders-and-nas#share-icloud-drive). See [Local folders and NAS](/agent/local-folders-and-nas) for who sees a shared folder, what the agent can do in it, and what happens when the computer is off.
 
 ## What's on the web only
 
 These need the web app:
 
-- [The agent](/agent/overview) and [workflows](/workflows/overview)
-- [Sharing files and publishing public links](/features/file-sharing)
+- Creating and managing [workflows](/workflows/overview)
+- [Publishing public links](/features/file-sharing)
 - The **Shared** list of items others shared with you
-- [File requests](/features/file-requests) and [e-sign](/features/e-sign)
+- Preparing and tracking [file requests](/features/file-requests) and [signature requests](/features/e-sign). You can start one from the file menu, which opens the web app.
 - Inviting people, changing roles, and billing
-- Connected drives such as Google Drive, OneDrive and Dropbox
+- Connecting and browsing drives such as Google Drive, OneDrive and Dropbox
 
 ## Troubleshooting
 
