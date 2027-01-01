@@ -5,7 +5,7 @@ description: "Use your The Drive AI files from Claude, ChatGPT, Cursor and other
 
 ## Overview
 
-The Drive AI has an MCP (Model Context Protocol) server. With it, AI assistants such as Claude, ChatGPT and Cursor can work with the files in your workspace. They can browse, search and read your files, including connected Google Drive, OneDrive, SharePoint and Dropbox folders, make changes you can preview and undo, manage sharing, and hand bigger jobs to [the agent](/agent/overview).
+The Drive AI has an MCP (Model Context Protocol) server. With it, AI assistants such as Claude, ChatGPT and Cursor can work with the files in your workspace. They can browse, search and read your files, including connected Google Drive, OneDrive, SharePoint and Dropbox folders and [folders shared from a computer, NAS or phone](/agent/local-folders-and-nas), make changes you can preview and undo, manage sharing, and hand bigger jobs to [the agent](/agent/overview).
 
 <Frame>
   <img src="/images/mcp.jpg" alt="Claude using The Drive AI through MCP" />
@@ -28,9 +28,8 @@ You can also find it in the app: open **Settings** and choose **MCP**.
     3. Open the downloaded file with Claude Desktop, then sign in to The Drive AI when prompted.
   </Tab>
   <Tab title="Claude.ai and ChatGPT">
-    1. In Claude or ChatGPT, open the settings for connectors.
-    2. Add a custom connector with the server URL above.
-    3. Sign in to The Drive AI when prompted.
+    - **ChatGPT:** open [The Drive AI in the plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ad13bb711b88191ada79df29077c886), choose **Install plugin**, and sign in to The Drive AI. It works on any ChatGPT plan, Free included. In a Business or Enterprise workspace, an admin may need to allow it first.
+    - **Claude.ai:** open [The Drive AI in the connector directory](https://claude.ai/directory/the-drive-ai), choose **Connect**, and sign in to The Drive AI.
   </Tab>
   <Tab title="Cursor">
     1. Open **Settings** > **MCP** in The Drive AI, or go to [thedrive.ai/mcp](https://thedrive.ai/mcp).
@@ -76,7 +75,7 @@ You can also find it in the app: open **Settings** and choose **MCP**.
 
 ## What connected tools can reach
 
-A connected tool acts as you, with your permissions. It reaches the files in your workspaces, including the connected drives you can see in The Drive AI. Moves and copies can cross from one drive to another, and sharing changes apply to files in The Drive AI, not to Google, Microsoft or Dropbox permissions.
+A connected tool acts as you, with your permissions. It reaches the files in your workspaces, including the connected drives and shared device folders you can see in The Drive AI. iCloud Drive works as a shared device folder: see [Use iCloud Drive from ChatGPT or Claude](/guides/use-icloud-drive-from-chatgpt-or-claude). A device has to be on for its files to be read or changed. Moves and copies can cross from one drive to another, and sharing changes apply to files in The Drive AI, not to Google, Microsoft or Dropbox permissions.
 
 Changes work the same way as with [the agent](/agent/approving-and-undoing):
 
@@ -89,7 +88,7 @@ When a tool hands a job to the agent, it counts as one of your [assistant tasks]
 ## Requirements and limits
 
 - **Sign-in:** you sign in to The Drive AI with whatever method your account uses.
-- **Plan:** files in The Drive AI work on every plan. Connected drives and accounts come with Max, Team, Business and Enterprise. See [Plans & Pricing](/account/plans-pricing).
+- **Plan:** files in The Drive AI work on every plan. Connected drives and accounts, and folders shared from a device, come with Max, Team, Business and Enterprise. See [Plans & Pricing](/account/plans-pricing).
 - **Moves and copies** can cross storages, for example from Dropbox into Google Drive, as one change you can undo. See [Move files between drives](/agent/connected-drives#move-files-between-drives).
 - **Sharing tools** cover files in The Drive AI. They don't change Google, Microsoft or Dropbox permissions.
 - **Assistant tasks:** only handing a job to the agent counts as a task.

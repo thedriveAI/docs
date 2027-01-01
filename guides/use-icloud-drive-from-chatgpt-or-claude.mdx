@@ -1,0 +1,92 @@
+---
+title: "Use iCloud Drive from ChatGPT or Claude with The Drive AI"
+description: "Share an iCloud Drive folder from your Mac, PC or iPhone with The Drive AI, and ChatGPT or Claude can find, read and organize the files in it"
+---
+
+Yes, ChatGPT and Claude can work with your iCloud Drive files through The Drive AI. Share an iCloud Drive folder from your Mac, PC or iPhone, then add The Drive AI to ChatGPT or Claude, and it can find, read, rename and file what's in the folder. The files stay in iCloud Drive. Sharing device folders comes with Max, Team, Business and Enterprise.
+
+iCloud Drive isn't in the list of cloud accounts you can connect, because Apple gives other apps no way to reach it from a server. The Drive AI works through a device that already syncs it instead.
+
+## What you need
+
+- **A plan with device folders:** Max, Team, Business or Enterprise. See [Plans & Pricing](/account/plans-pricing).
+- **A device that syncs your iCloud Drive:** a Mac or PC with the [desktop app](/getting-started/desktop-app), version 1.2 or later, or an iPhone with the [mobile app](/getting-started/mobile-app), version 1.5 or later. A computer suits this better, because an iPhone limits what an app can do while it's closed.
+- **A ChatGPT or Claude account.** The ChatGPT plugin works on any ChatGPT plan, Free included. In a ChatGPT Business or Enterprise workspace, an admin may need to allow it first.
+
+## How it works
+
+<Steps>
+  <Step title="Share your iCloud Drive folder">
+    <Tabs>
+      <Tab title="Mac or PC">
+        In the desktop app, open **Settings** > **Agent**. Under **For the next folder**, choose **Read documents** so files can be found by what they say, then click **Share a folder…**.
+
+        <Frame>
+          <img src="/images/desktop-settings-agent.png" alt="The Agent page of the desktop app settings, with a shared Downloads folder, the For the next folder menu set to Read documents, and the Share a folder button" />
+        </Frame>
+
+        Choose **iCloud Drive** in the sidebar of the folder chooser, pick a folder, and click **Share**. On a PC, iCloud Drive is there once iCloud for Windows is set up.
+
+        <Frame>
+          <img src="/images/desktop-share-icloud-folder.png" alt="The folder chooser on a Mac with iCloud Drive selected in the sidebar, its folders listed, and the Share button at the bottom right" />
+        </Frame>
+      </Tab>
+      <Tab title="iPhone">
+        In the mobile app, open the sidebar, tap **Devices**, then your phone under **This phone**. Tap **Share a folder** and pick a folder in **iCloud Drive**. Then tap the shared folder and turn on **Read documents** so files can be found by what they say.
+
+        This video shows The Drive AI sorting and renaming files in iCloud Drive from an iPhone:
+
+        <Frame caption="Organizing iCloud Drive from an iPhone with The Drive AI (34 seconds)">
+          <iframe
+            className="w-full aspect-video"
+            src="https://www.youtube.com/embed/XUDKGWqsnXw"
+            title="How to organize iCloud files with The Drive AI on iPhone and desktop"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          ></iframe>
+        </Frame>
+      </Tab>
+    </Tabs>
+
+    Without **Read documents**, files are found by name and date, and one is read only when you ask about it.
+  </Step>
+  <Step title="Add The Drive AI to ChatGPT or Claude">
+    - **ChatGPT:** open [The Drive AI in the plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ad13bb711b88191ada79df29077c886) and choose **Install plugin**.
+    - **Claude:** open [The Drive AI in the connector directory](https://claude.ai/directory/the-drive-ai) and choose **Connect**.
+
+    Sign in with the same The Drive AI account you used on your device.
+  </Step>
+  <Step title="Ask about the folder">
+    For example: "Using The Drive AI, list what's in my iCloud Drive folder", then "Find my lease in it and tell me when it ends." Changes are previewed first and can be undone. See [Preview, approve and undo](/guides/preview-approve-and-undo).
+  </Step>
+</Steps>
+
+## If ChatGPT or Claude can't see your files
+
+- **The folder isn't listed:** in the web app, open **Settings** > **Devices** and check that the folder is there. If it says **Cataloguing…**, wait for it to finish. Check too that you signed in to the same The Drive AI account in both places.
+- **The folder is listed, but a file won't open:** the device is probably off or asleep. Turn it on, open The Drive AI app, and ask again.
+- **Searching by content misses a file:** it may be stored only in iCloud. See [Files kept only in the cloud](/agent/local-folders-and-nas#files-kept-only-in-the-cloud).
+
+## What it can't do
+
+- **It can't open files while the device is off.** They can still be found by name, but reading or changing them waits until the device is back.
+- **It doesn't read files stored only in iCloud in the background.** They're listed, and one is downloaded and read only when you ask about it.
+- **It can't reach iCloud Photos.** The Photos library isn't a folder. Photos saved as files in iCloud Drive work like other files.
+- **It can't do long jobs on a closed iPhone.** A read or a rename works from a locked iPhone. A large reorganization needs the app open.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Local folders and NAS" icon="hard-drive" href="/agent/local-folders-and-nas">
+    What the agent may read, who sees a folder, and troubleshooting.
+  </Card>
+  <Card title="Share folders on your phone" icon="mobile" href="/getting-started/mobile-app#share-folders-on-your-phone">
+    The iPhone and Android steps in full.
+  </Card>
+  <Card title="Use from Claude or ChatGPT" icon="plug" href="/guides/use-from-claude-or-chatgpt">
+    What these tools can do with your files.
+  </Card>
+  <Card title="iCloud Drive on thedrive.ai" icon="arrow-up-right-from-square" href="https://thedrive.ai/integrations/icloud-drive">
+    Organizing iCloud Drive, at a glance.
+  </Card>
+</CardGroup>
