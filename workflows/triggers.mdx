@@ -149,6 +149,7 @@ Starts once for every attachment that arrives in a connected Gmail or Outlook ac
 - **Account**: the inbox to watch.
 - **More options** > **From**: only attachments from senders containing this text, for example `@acme.com` or part of a name.
 - **More options** > **Subject contains**: only emails whose subject contains this text, for example `Invoice`.
+- **More options** > **Take files the email links to**: for senders who send a download link instead of an attachment. See [Files an email links to](#files-an-email-links-to).
 
 In a team workspace, **Whose inbox** offers **One account** or **Team members**. With **Team members**, each member chosen is asked to join with their own inbox, and choose **Gmail or Outlook, whichever each member has**, **Gmail only** or **Outlook only** under **Email app**.
 
@@ -159,6 +160,36 @@ An attachment isn't stored anywhere yet when the workflow starts, so the first s
 - Mail that arrived before the account was connected, or while it was disconnected.
 - Attachments brought in with **Historical sync**. See [Email integration](/integrations/email-integration).
 - Mail from a sender on the workspace **Email Blocklist** or the account's blocked senders. These show in **Activity** as skipped, naming the address and the blocklist.
+
+### Files an email links to
+
+Some senders, such as billing systems, scanners and courts, send a download link instead of attaching the document. Turn on **Take files the email links to** and a file behind a link is treated as an attachment, so the rest of the workflow works the same way.
+
+<Steps>
+  <Step title="Say which emails">
+    Under **More options**, fill in **From** or **Subject contains**. You can't turn the option on without one of them, because links are only opened in emails that match.
+  </Step>
+  <Step title="Turn it on">
+    Tick **Take files the email links to**, then save the workflow.
+  </Step>
+</Steps>
+
+<Warning>
+  Opening a link can have an effect, such as confirming something. Make the filter as narrow as you can, for example the sender's full address. Links that read as unsubscribe or email preferences are never opened.
+</Warning>
+
+What to expect:
+
+- **Only emails with no attachment.** If an email has an attachment, the workflow uses that and doesn't open its links. Pictures shown in the email itself, such as a logo in a signature, don't count as attachments.
+- **The link has to download the file directly.** Links that lead to a sign-in page, or to a web page with a download button, are left alone.
+- **File types:** PDF, Word, Excel, PowerPoint, RTF, OpenDocument text and spreadsheets, CSV, TIFF and ZIP, up to 50 MB each.
+- **Up to 10 links in each email.** Two links to the same document count as one file.
+- **If a link doesn't respond,** it's tried again over about 17 hours. If it still doesn't respond, **Activity** shows a failed run.
+- **One inbox only.** The option isn't available with **Team members**.
+
+A link that expires quickly or works only once can fail if the workflow has to open it again, for example when it resumes after a device was offline.
+
+[Run on past mail](/workflows/overview#run-on-past-mail) opens links in older emails too, if the links still work.
 
 ## Slack
 
